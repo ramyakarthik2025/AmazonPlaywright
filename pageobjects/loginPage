@@ -1,0 +1,21 @@
+class LoginPage{
+
+constructor(page){
+    this.page = page;
+    this.usernameInput = this.page.getByRole('textbox', { name: /email|mobile/i });
+    this.continueButton = this.page.getByRole('button', { name: 'Continue' });
+    this.passwordInput = this.page.getByRole('textbox', { name: 'Password' });
+    this.loginButton = this.page.getByRole('button', { name: 'Sign in' });    
+}
+
+async gotoLoginPage(){
+    await this.page.goto('https://www.amazon.com');
+    await this.page.locator('#nav-link-accountList').click();
+    await this.usernameInput.fill('testltestf222@gmail.com');
+    await this.continueButton.click();
+    await this.passwordInput.fill('Qwerty123@');
+    await this.loginButton.click();
+    await this.page.waitForLoadState('domcontentloaded');
+}   
+}
+module.exports = {LoginPage};
