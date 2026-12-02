@@ -11,10 +11,17 @@ constructor(page){
 async gotoLoginPage(){
     await this.page.goto('https://www.amazon.com');
     await this.page.locator('#nav-link-accountList').click();
-    await this.usernameInput.fill('testltestf222@gmail.com');
+    const email = process.env.AMAZON_EMAIL;
+const password = process.env.AMAZON_PASSWORD;
+
+if (!email || !password) {
+    throw new Error('Set AMAZON_EMAIL and AMAZON_PASSWORD before running the test');
+}
+
+await this.usernameInput.fill(email);
     await this.continueButton.click();
-    await this.passwordInput.fill('Qwerty123@');
-    await this.loginButton.click();
+    await this.passwordInput.fill(password);
+     await this.loginButton.click();
     await this.page.waitForLoadState('domcontentloaded');
 }   
 }
